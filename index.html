@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volpi Corporate — Soluções Corporativas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root { --navy: #0b1a2e; --blue: #1a5cff; --blue-light: #e8f0fe; --teal: #2ec4b6; --white: #fcfcfc; --gray-50: #f8f9fb; --gray-100: #edf0f5; --gray-200: #d9dfe8; --gray-400: #8b95a6; --gray-600: #525f73; --gray-800: #1e293b; --text: #0f172a; --text-light: #64748b; --radius: 8px; --font: 'Inter', 'Plus Jakarta Sans', sans-serif; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--white); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+::selection { background: var(--blue); color: var(--white); }
+
+/* === NAV === */
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; transition: .4s; }
+nav.scrolled { background: rgba(252,252,252,.92); backdrop-filter: blur(20px); padding: 1rem 4rem; box-shadow: 0 1px 0 var(--gray-100); }
+.logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -.5px; }
+.logo span { color: var(--blue); }
+.logo small { font-weight: 400; font-size: .65rem; color: var(--text-light); display: block; letter-spacing: 2px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { font-size: .85rem; font-weight: 500; color: var(--gray-600); transition: .3s; }
+.nav-links a:hover { color: var(--blue); }
+.nav-cta { background: var(--blue); color: var(--white) !important; padding: .7rem 1.6rem; font-weight: 600; font-size: .8rem; }
+.nav-cta:hover { background: #0a4ae0 !important; }
+.menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+.menu-toggle span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+
+/* === HERO === */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 6rem 4rem 4rem; background: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 50%, var(--blue-light) 100%); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(26,92,255,.04) 0%, transparent 70%); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; max-width: 640px; }
+.hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--blue-light); color: var(--blue); padding: .4rem 1rem; font-size: .75rem; font-weight: 600; margin-bottom: 2rem; }
+.hero h1 { font-size: 4rem; line-height: 1.05; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 1.5rem; }
+.hero h1 .highlight { position: relative; display: inline-block; }
+.hero h1 .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; right: 0; height: 10px; background: var(--blue); opacity: .15; }
+.hero p { font-size: 1.1rem; line-height: 1.7; color: var(--text-light); max-width: 480px; margin-bottom: 2.5rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font); font-size: .85rem; font-weight: 600; padding: .9rem 2rem; border: none; cursor: pointer; transition: .4s; }
+.btn-primary { background: var(--blue); color: var(--white); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,92,255,.25); }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--gray-200); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.hero-strip { position: absolute; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--gray-100); padding: 1.5rem 4rem; display: flex; gap: 4rem; align-items: center; }
+.hero-strip span { font-size: .75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-light); font-weight: 500; }
+.hero-strip .logos { display: flex; gap: 2.5rem; align-items: center; color: var(--gray-200); font-size: .85rem; font-weight: 600; opacity: .5; }
+
+/* === SECTION === */
+section { padding: 6rem 4rem; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-tag { display: inline-block; font-size: .75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--blue); font-weight: 600; margin-bottom: .8rem; }
+.section-title { font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+.section-desc { color: var(--text-light); max-width: 520px; margin: 1rem auto 0; line-height: 1.7; }
+
+/* === SERVICES === */
+.services { background: var(--gray-50); }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+.service-card { background: var(--white); padding: 2.5rem; transition: .4s; border: 1px solid var(--gray-100); }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.04); border-color: var(--blue); }
+.service-card .icon { width: 48px; height: 48px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; color: var(--blue); margin-bottom: 1.5rem; }
+.service-card h3 { font-size: 1.1rem; margin-bottom: .8rem; }
+.service-card p { font-size: .9rem; color: var(--text-light); line-height: 1.7; }
+
+/* === ABOUT === */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+.about-image img { width: 100%; border-radius: var(--radius); }
+.about-text h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 1.2rem; }
+.about-text p { color: var(--text-light); line-height: 1.7; margin-bottom: 1.2rem; }
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 2rem; }
+.stat-item h4 { font-size: 2rem; font-weight: 800; color: var(--blue); }
+.stat-item p { font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin: 0; }
+
+/* === CASES === */
+.cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-width: 1100px; margin: 0 auto; background: var(--gray-100); }
+.case-card { background: var(--white); padding: 3rem; transition: .4s; }
+.case-card:hover { background: var(--gray-50); }
+.case-card .client { font-size: .75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); font-weight: 600; margin-bottom: .5rem; }
+.case-card h3 { font-size: 1.3rem; margin-bottom: .8rem; }
+.case-card p { font-size: .9rem; color: var(--text-light); line-height: 1.7; margin-bottom: 1.5rem; }
+.case-card .tag { display: inline-block; font-size: .7rem; font-weight: 500; color: var(--gray-400); border: 1px solid var(--gray-200); padding: .2rem .8rem; }
+
+/* === TESTIMONIALS === */
+.testimonials { background: var(--navy); color: var(--white); }
+.testimonials .section-title { color: var(--white); }
+.testimonials .section-tag { color: var(--teal); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+.t-card { background: rgba(255,255,255,.04); padding: 2rem; border: 1px solid rgba(255,255,255,.06); }
+.t-card .stars { color: #fbbf24; font-size: .8rem; margin-bottom: 1rem; }
+.t-card blockquote { font-size: .9rem; line-height: 1.7; opacity: .7; margin-bottom: 1.5rem; font-style: italic; }
+.t-card cite { font-style: normal; display: flex; align-items: center; gap: .8rem; }
+.t-card cite img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.t-card cite strong { display: block; font-size: .85rem; }
+.t-card cite span { font-size: .7rem; opacity: .4; }
+
+/* === CONTACT === */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1100px; margin: 0 auto; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contact-form input, .contact-form textarea, .contact-form select { font-family: var(--font); padding: 1rem 1.2rem; border: 1px solid var(--gray-200); outline: none; transition: .3s; background: var(--white); }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+.contact-form textarea { height: 120px; resize: none; }
+.contact-form button { background: var(--blue); color: var(--white); border: none; padding: 1rem; font-family: var(--font); font-size: .85rem; font-weight: 600; cursor: pointer; transition: .4s; align-self: flex-start; }
+.contact-form button:hover { background: #0a4ae0; }
+.contact-info h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+.contact-info p { color: var(--text-light); line-height: 1.7; max-width: 360px; }
+.contact-info .detail { display: flex; align-items: center; gap: .8rem; margin-top: 1.5rem; font-size: .9rem; color: var(--gray-600); }
+.contact-info .detail i { width: 40px; height: 40px; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+
+/* === FOOTER === */
+footer { background: var(--navy); color: rgba(255,255,255,.5); padding: 4rem 4rem 2rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; max-width: 1100px; margin: 0 auto; }
+.footer-brand .logo { font-size: 1.2rem; color: var(--white); margin-bottom: .5rem; }
+.footer-brand p { font-size: .8rem; line-height: 1.7; max-width: 300px; }
+.footer-social { display: flex; gap: .8rem; margin-top: 1.5rem; }
+.footer-social a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.08); font-size: .8rem; transition: .3s; }
+.footer-social a:hover { border-color: var(--blue); color: var(--blue); }
+.footer-col h4 { font-size: .75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--white); margin-bottom: 1.2rem; }
+.footer-col ul li { margin-bottom: .6rem; }
+.footer-col ul a { font-size: .8rem; opacity: .5; transition: .3s; }
+.footer-col ul a:hover { opacity: 1; }
+.footer-bottom { text-align: center; padding-top: 2rem; margin-top: 3rem; border-top: 1px solid rgba(255,255,255,.06); font-size: .75rem; opacity: .3; }
+
+/* === ANIMATIONS === */
+.reveal { opacity: 0; transform: translateY(30px); transition: .7s cubic-bezier(.25,.1,.25,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  nav, .hero, section, .hero-strip { padding-left: 2rem; padding-right: 2rem; }
+  nav.scrolled { padding-left: 2rem; padding-right: 2rem; }
+  .hero h1 { font-size: 3rem; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .cases-grid { grid-template-columns: 1fr; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: repeat(2,1fr); }
+  .hero-strip { flex-wrap: wrap; gap: 1.5rem; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,.05); }
+  .hero h1 { font-size: 2.2rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .contact-form .row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">Volpi<span>Corporate</span><small>Consultoria & Gestão</small></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Início</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#testimonials">Clientes</a></li>
+    <li><a href="#contact" class="nav-cta">Fale Conosco</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-content reveal">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> Mais de 15 anos de mercado</div>
+    <h1>Consultoria que <span class="highlight">transforma</span><br>negócios em potência</h1>
+    <p>Estratégia, gestão e inovação para empresas que buscam crescimento sustentável com resultados mensuráveis.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Solicitar Proposta <i class="fas fa-arrow-right"></i></a>
+      <a href="#services" class="btn btn-outline">Nossos Serviços</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <span>Empresas que confiam</span>
+    <div class="logos">
+      <span>GRUPO SERRA</span>
+      <span>NEXUS TEC</span>
+      <span>ATLAS LOG</span>
+      <span>PRIME HOSP</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-tag">Serviços</span>
+    <h2 class="section-title">Soluções corporativas<br>que geram impacto</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Estratégia & Planejamento</h3>
+      <p>Diagnóstico organizacional, planejamento estratégico e definição de OKRs para alinhar sua empresa aos objetivos de longo prazo.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="icon"><i class="fas fa-users-cog"></i></div>
+      <h3>Gestão de Pessoas</h3>
+      <p>Estruturação de RH, programas de liderança, cultura organizacional e desenvolvimento de alta performance.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="icon"><i class="fas fa-digital-tiling"></i></div>
+      <h3>Transformação Digital</h3>
+      <p>Implementação de ferramentas, automação de processos e cultura data-driven para eficiência operacional.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="icon"><i class="fas fa-file-invoice-dollar"></i></div>
+      <h3>Finanças & Controles</h3>
+      <p>Planejamento financeiro, fluxo de caixa, captação de recursos e estruturação de indicadores financeiros.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <div class="icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>Governança & Compliance</h3>
+      <p>Políticas de compliance, código de conduta, LGPD e estruturação de conselhos consultivos.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-5">
+      <div class="icon"><i class="fas fa-rocket"></i></div>
+      <h3>Inovação & Growth</h3>
+      <p>Programas de intraempreendedorismo, open innovation e aceleração de novos negócios.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--gray-50);">
+  <div class="about-grid">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Equipe Volpi Corporate">
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">Quem somos</span>
+      <h2>Parceiros de confiança<br>para sua evolução</h2>
+      <p>A Volpi Corporate nasceu da experiência de seus sócios em multinacionais e startups de alto crescimento. Combinamos método consultivo com execução prática — não entregamos relatórios, entregamos resultados.</p>
+      <p>Já atendemos mais de 80 empresas em diversos setores, do varejo à tecnologia, sempre com foco em crescimento sustentável e transformação real.</p>
+      <div class="stats-row">
+        <div class="stat-item"><h4>80+</h4><p>Empresas atendidas</p></div>
+        <div class="stat-item"><h4>92%</h4><p>Taxa de satisfação</p></div>
+        <div class="stat-item"><h4>15</h4><p>Anos de mercado</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="section-header reveal">
+    <span class="section-tag">Cases</span>
+    <h2 class="section-title">Resultados que<br>falam por si</h2>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card reveal">
+      <div class="client">Grupo Serra</div>
+      <h3>Reestruturação operacional</h3>
+      <p>Reduzimos custos operacionais em 23% em 6 meses com redesenho de processos e renegociação com fornecedores.</p>
+      <span class="tag">Gestão</span>
+    </div>
+    <div class="case-card reveal reveal-delay-1">
+      <div class="client">Nexus Tecnologia</div>
+      <h3>Escala de vendas B2B</h3>
+      <p>Estruturamos o processo comercial e implementamos CRM, resultando em 140% de aumento no pipeline em 4 meses.</p>
+      <span class="tag">Vendas</span>
+    </div>
+    <div class="case-card reveal reveal-delay-2">
+      <div class="client">Atlas Logística</div>
+      <h3>Transformação digital</h3>
+      <p>Automatizamos 80% dos processos manuais com integração de sistemas e dashboards em tempo real.</p>
+      <span class="tag">Tecnologia</span>
+    </div>
+    <div class="case-card reveal reveal-delay-3">
+      <div class="client">Prime Hospitalar</div>
+      <h3>Governança corporativa</h3>
+      <p>Implementamos conselho consultivo, comitês de auditoria e política de compliance em conformidade com a LGPD.</p>
+      <span class="tag">Governança</span>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-tag">Depoimentos</span>
+    <h2 class="section-title">O que nossos<br>clientes dizem</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="t-card reveal">
+      <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <blockquote>"A Volpi Corporate foi essencial na nossa reestruturação. O time é extremamente pragmático e entregou muito além do combinado."</blockquote>
+      <cite><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt=""><div><strong>Carlos Alberto</strong><span>CEO, Grupo Serra</span></div></cite>
+    </div>
+    <div class="t-card reveal reveal-delay-1">
+      <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <blockquote>"Contratamos para estruturação comercial e ganhamos muito mais — clareza estratégica, processos sólidos e time motivado."</blockquote>
+      <cite><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt=""><div><strong>Luciana Mendes</strong><span>CEO, Nexus Tecnologia</span></div></cite>
+    </div>
+    <div class="t-card reveal reveal-delay-2">
+      <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <blockquote>"Profissionalismo e between know-how técnico com visão de negócio. Recomendo para qualquer empresa que queira crescer com solidez."</blockquote>
+      <cite><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt=""><div><strong>Fernando Rocha</strong><span>Diretor, Atlas Logística</span></div></cite>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-tag">Contato</span>
+    <h2 class="section-title">Vamos conversar<br>sobre seu negócio?</h2>
+    <p class="section-desc">Agende uma reunião sem compromisso para entendermos seus desafios e apresentarmos nossas soluções.</p>
+  </div>
+  <div class="contact-grid">
+    <form class="contact-form reveal" onsubmit="event.preventDefault();alert('Recebemos sua mensagem! Retornaremos em até 24h.')">
+      <div class="row">
+        <input type="text" placeholder="Nome" required>
+        <input type="email" placeholder="E-mail" required>
+      </div>
+      <div class="row">
+        <input type="tel" placeholder="Telefone">
+        <input type="text" placeholder="Empresa">
+      </div>
+      <select>
+        <option>Área de interesse</option>
+        <option>Estratégia</option>
+        <option>Gestão de Pessoas</option>
+        <option>Transformação Digital</option>
+        <option>Finanças</option>
+        <option>Governança</option>
+      </select>
+      <textarea placeholder="Conte sobre seu desafio..." required></textarea>
+      <button type="submit">Solicitar Proposta <i class="fas fa-arrow-right"></i></button>
+    </form>
+    <div class="contact-info reveal reveal-delay-1">
+      <h3>Informações de contato</h3>
+      <p>Estamos em São Paulo, mas atendemos empresas em todo o Brasil.</p>
+      <div class="detail"><i class="fas fa-map-marker-alt"></i><span>Av. Paulista, 1.234 — Bela Vista, São Paulo — SP</span></div>
+      <div class="detail"><i class="fas fa-phone"></i><span>(11) 98888-7777</span></div>
+      <div class="detail"><i class="fas fa-envelope"></i><span>contato@volpicorporate.com.br</span></div>
+      <div class="detail"><i class="fas fa-clock"></i><span>Seg–Sex: 8h–19h</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Volpi<span style="color:var(--blue);">Corporate</span></div>
+      <p>Consultoria empresarial focada em resultados. Transformamos desafios em vantagens competitivas.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul><li><a href="#hero">Início</a></li><li><a href="#services">Serviços</a></li><li><a href="#about">Sobre</a></li><li><a href="#cases">Cases</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul><li><a href="#">Estratégia</a></li><li><a href="#">Pessoas</a></li><li><a href="#">Digital</a></li><li><a href="#">Finanças</a></li><li><a href="#">Governança</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul><li><a href="#">Privacidade</a></li><li><a href="#">Termos</a></li><li><a href="#">LGPD</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Volpi Corporate Consultoria Ltda. Todos os direitos reservados.<br>
+    Desenvolvido por <strong>VolpiLab</strong> - Web Studio
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+const toggle = document.getElementById('menuToggle');
+const links = document.getElementById('navLinks');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 80));
+toggle.addEventListener('click', () => links.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
